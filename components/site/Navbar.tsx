@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import ThemeToggle from "@/components/ui/theme-toggle";
 
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
@@ -68,9 +67,6 @@ const Navbar = () => {
             >
               Get Started
             </Link>
-
-            {/* Theme Toggle */}
-            <ThemeToggle className="ml-1" />
           </div>
 
           {/* Mobile Actions */}
@@ -81,9 +77,6 @@ const Navbar = () => {
             >
               Get Started
             </Link>
-
-            {/* Theme Toggle Mobile */}
-            <ThemeToggle className="shrink-0" />
 
             {/* Mobile Menu Button */}
             <button

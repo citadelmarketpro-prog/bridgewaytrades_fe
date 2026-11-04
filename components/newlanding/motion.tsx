@@ -275,21 +275,27 @@ export function CyclingBadge({ items, label, intervalMs = 2500 }: { items: strin
   }, [items.length, intervalMs]);
 
   return (
-    <div className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2 text-xs font-medium">
+    <motion.div
+      layout
+      transition={{ layout: { duration: 0.4, ease: "easeInOut" } }}
+      className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2 text-xs font-medium"
+    >
       <span className="flex h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400 animate-pulse" />
       <span className="text-gray-400 whitespace-nowrap">{label}</span>
-      <span
-        className="inline-block w-[160px]"
-        style={{
-          opacity: animating ? 0 : 1,
-          filter: animating ? "blur(4px)" : "blur(0px)",
-          transform: animating ? "translateY(8px) scale(0.92)" : "translateY(0) scale(1)",
-          transition: "opacity 0.4s, transform 0.4s, filter 0.4s",
-        }}
-      >
-        <span className="font-semibold text-white whitespace-nowrap">{items[activeIndex]}</span>
-      </span>
-    </div>
+      <motion.span layout transition={{ layout: { duration: 0.4, ease: "easeInOut" } }} className="inline-block overflow-hidden">
+        <span
+          className="font-semibold text-white whitespace-nowrap inline-block"
+          style={{
+            opacity: animating ? 0 : 1,
+            filter: animating ? "blur(4px)" : "blur(0px)",
+            transform: animating ? "translateY(8px) scale(0.92)" : "translateY(0) scale(1)",
+            transition: "opacity 0.4s, transform 0.4s, filter 0.4s",
+          }}
+        >
+          {items[activeIndex]}
+        </span>
+      </motion.span>
+    </motion.div>
   );
 }
 
