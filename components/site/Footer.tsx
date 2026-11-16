@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { useTheme } from "next-themes";
 import GetAppSection from "./GetAppSection";
 
 interface FooterLink {
@@ -10,6 +12,9 @@ interface FooterLink {
 }
 
 const Footer = () => {
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
+
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--surface)] py-8 lg:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -18,9 +23,13 @@ const Footer = () => {
           {/* Logo and App Downloads */}
           <div className="lg:col-span-3">
             <div className="mb-4">
-              <span className="text-2xl font-bold">
-                <span className="text-[var(--primary)]">Bridgeway</span>Trades
-              </span>
+              <Image
+                src={isDark ? "/logos/bridgewaytrades-wordmark-dark.png" : "/logos/bridgewaytrades-wordmark-light.png"}
+                alt="BridgewayTrades"
+                width={2275}
+                height={427}
+                className="h-9 w-auto"
+              />
             </div>
             <p className="mb-4 text-sm text-[var(--foreground-muted)]">
               Copy trade with BridgewayTrades

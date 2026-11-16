@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowDownToLine, ArrowUpFromLine, ArrowLeftRight, Clock } from "lucide-react";
 
 interface BalanceCardProps {
@@ -47,10 +48,7 @@ export default function BalanceCard({
         {/* Header row */}
         <div className="flex items-center justify-between px-5 pt-5 pb-2">
           <div className="flex flex-col gap-1">
-            <span className="text-[15px] font-bold leading-none">
-              <span style={{ color: "#0052ff" }}>Bridgeway</span>
-              <span className="text-white">Trades</span>
-            </span>
+            <Image src="/logos/bridgewaytrades-wordmark-dark.png" alt="BridgewayTrades" width={2275} height={427} className="h-4 w-auto" />
             {isVerified && (
               <div className="flex items-center gap-1 rounded-full px-2 py-0.5 w-fit" style={{ background: "rgba(0, 82, 255,0.15)" }}>
                 <svg className="w-2.5 h-2.5" viewBox="0 0 12 12" fill="none">

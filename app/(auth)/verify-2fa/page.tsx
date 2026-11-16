@@ -9,6 +9,7 @@ import { apiFetch } from "@/lib/api";
 import { toast } from "sonner";
 import { PulseLoader } from "react-spinners";
 import Link from "next/link";
+import Image from "next/image";
 import PagePreloader from "@/components/PagePreloader";
 
 function Verify2FAContent() {
@@ -117,9 +118,8 @@ function Verify2FAContent() {
         >
           {/* Logo */}
           <Link href="/" className="inline-block mb-4">
-            <span className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-              <span className="text-blue-600 dark:text-blue-400">Bridgeway</span>Trades
-            </span>
+            <Image src="/logos/bridgewaytrades-wordmark-light.png" alt="BridgewayTrades" width={2275} height={427} className="h-8 w-auto mx-auto dark:hidden" />
+            <Image src="/logos/bridgewaytrades-wordmark-dark.png" alt="BridgewayTrades" width={2275} height={427} className="hidden h-8 w-auto mx-auto dark:block" />
           </Link>
 
           <div className="w-20 h-20 bg-blue-100 dark:bg-blue-500/20 rounded-full flex items-center justify-center mx-auto">

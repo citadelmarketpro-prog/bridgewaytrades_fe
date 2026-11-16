@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 export default function Preloader() {
   const [mounted, setMounted] = useState(false);
@@ -13,9 +14,22 @@ export default function Preloader() {
     <div className="min-h-screen flex flex-col items-center justify-center bg-[#eff4ff] dark:bg-linear-to-br dark:from-[#040b1f] dark:via-[#102a5c] dark:to-[#040b1f]">
       {/* Logo */}
       <div className="mb-12">
-        <span className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-          <span className="text-blue-600 dark:text-blue-400">Bridgeway</span>Trades
-        </span>
+        <Image
+          src="/logos/bridgewaytrades-wordmark-light.png"
+          alt="BridgewayTrades"
+          width={2275}
+          height={427}
+          priority
+          className="h-14 sm:h-16 md:h-20 w-auto dark:hidden"
+        />
+        <Image
+          src="/logos/bridgewaytrades-wordmark-dark.png"
+          alt="BridgewayTrades"
+          width={2275}
+          height={427}
+          priority
+          className="hidden h-14 sm:h-16 md:h-20 w-auto dark:block"
+        />
       </div>
 
       {/* Circular Loading Spinner */}

@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import Image from "next/image";
 import { apiFetch } from "@/lib/api";
 import { toast } from "sonner";
 import { PulseLoader } from "react-spinners";
@@ -118,9 +119,10 @@ export default function ForgotPasswordPage() {
         {/* Logo */}
         <Link
           href="/"
-          className="flex text-2xl md:text-4xl font-extrabold justify-center"
+          className="flex justify-center"
         >
-          <span className="text-blue-600 dark:text-blue-400">Bridgeway</span><span className="text-gray-900 dark:text-white">Trades</span>
+          <Image src="/logos/bridgewaytrades-wordmark-light.png" alt="BridgewayTrades" width={2275} height={427} className="h-9 w-auto dark:hidden" />
+          <Image src="/logos/bridgewaytrades-wordmark-dark.png" alt="BridgewayTrades" width={2275} height={427} className="hidden h-9 w-auto dark:block" />
         </Link>
 
         <div className="space-y-2">

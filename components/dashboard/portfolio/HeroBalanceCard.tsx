@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 interface HeroBalanceCardProps {
   totalBalance: number;
   totalProfits: number;
@@ -73,10 +75,13 @@ export default function HeroBalanceCard({ totalBalance, totalProfits, balance, i
 
       <div className="relative flex items-center justify-between">
         <div className="flex flex-col gap-1">
-          <span className="text-[15px] font-bold leading-none">
-            <span style={{ color: t.accent }}>Bridgeway</span>
-            <span style={{ color: t.textPrimary }}>Trades</span>
-          </span>
+          <Image
+            src={isDark ? "/logos/bridgewaytrades-wordmark-dark.png" : "/logos/bridgewaytrades-wordmark-light.png"}
+            alt="BridgewayTrades"
+            width={2275}
+            height={427}
+            className="h-4 w-auto"
+          />
           {isVerified && (
             <div className="flex items-center gap-1 text-xs font-semibold" style={{ color: t.accent }}>
               <span>✓</span> Verified

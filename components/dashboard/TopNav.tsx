@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import NotificationDropdown from "./portfolio/NotificationDropdown";
 import UserProfileMenu from "./portfolio/UserProfileMenu";
 import ThemeToggle from "@/components/ui/theme-toggle";
@@ -82,9 +83,13 @@ export default function TopNav({ user }: TopNavProps) {
         <div className="flex items-center space-x-1 lg:space-x-6">
           {/* Logo */}
           <Link href="/" className="flex items-center">
-            <span className="text-xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-              <span className="text-blue-600">Bridgeway</span>Trades
-            </span>
+            <Image
+              src={isDark ? "/logos/bridgewaytrades-wordmark-dark.png" : "/logos/bridgewaytrades-wordmark-light.png"}
+              alt="BridgewayTrades"
+              width={2275}
+              height={427}
+              className="h-7 w-auto"
+            />
           </Link>
 
           {/* Desktop Nav Links */}

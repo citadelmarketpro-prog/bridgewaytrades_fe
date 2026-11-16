@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { Eye, EyeOff, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { apiFetch } from "@/lib/api";
 import { toast } from "sonner";
@@ -241,9 +242,8 @@ function ResetPasswordContent() {
       >
         {/* Logo */}
         <Link href="/" className="flex items-center gap-0">
-          <span className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-            <span className="text-blue-600 dark:text-blue-400">Bridgeway</span>Trades
-          </span>
+          <Image src="/logos/bridgewaytrades-wordmark-light.png" alt="BridgewayTrades" width={2275} height={427} className="h-8 w-auto dark:hidden" />
+          <Image src="/logos/bridgewaytrades-wordmark-dark.png" alt="BridgewayTrades" width={2275} height={427} className="hidden h-8 w-auto dark:block" />
         </Link>
 
         <div className="space-y-2">

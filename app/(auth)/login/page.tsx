@@ -9,6 +9,7 @@ import { Eye, EyeOff, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "@/components/ui/theme-toggle";
 import Link from "next/link";
+import Image from "next/image";
 import { apiFetch } from "@/lib/api";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
@@ -100,9 +101,10 @@ export default function LoginPage() {
         >
           <Link
             href="/"
-            className="flex text-2xl md:text-4xl mb-10 font-extrabold self-center tracking-tight items-center gap-1"
+            className="flex mb-10 self-center items-center"
           >
-            <span className="text-blue-600 dark:text-blue-400">Bridgeway</span><span className="text-gray-900 dark:text-white">Trades</span>
+            <Image src="/logos/bridgewaytrades-wordmark-light.png" alt="BridgewayTrades" width={2275} height={427} className="h-8 md:h-10 w-auto dark:hidden" />
+            <Image src="/logos/bridgewaytrades-wordmark-dark.png" alt="BridgewayTrades" width={2275} height={427} className="hidden h-8 md:h-10 w-auto dark:block" />
           </Link>
 
           <div className="flex items-center justify-between">

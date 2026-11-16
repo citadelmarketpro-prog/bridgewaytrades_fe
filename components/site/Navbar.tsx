@@ -3,8 +3,11 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTheme } from "next-themes";
 
 const Navbar = () => {
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
 
@@ -25,10 +28,15 @@ const Navbar = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between lg:h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center">
-            <span className="text-xl font-extrabold tracking-tight text-gray-900 dark:text-white lg:text-2xl">
-              <span className="text-blue-600 dark:text-blue-400">Bridgeway</span>Trades
-            </span>
+          <Link href="/" className="flex items-center shrink-0">
+            <Image
+              src={isDark ? "/logos/bridgewaytrades-wordmark-dark.png" : "/logos/bridgewaytrades-wordmark-light.png"}
+              alt="BridgewayTrades"
+              width={2275}
+              height={427}
+              priority
+              className="h-8 sm:h-9 lg:h-10 w-auto"
+            />
           </Link>
 
           {/* Desktop Navigation */}
