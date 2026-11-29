@@ -229,10 +229,10 @@ export default function AboutPage() {
                 Have questions about BridgewayTrades? We&apos;d love to hear from
                 you. Reach out to our team at{" "}
                 <a
-                  href="mailto:support@bridgewaytrades.com"
+                  href="mailto:support@bridgewaystrade.com"
                   className="text-blue-600 hover:text-blue-700 underline"
                 >
-                  support@bridgewaytrades.com
+                  support@bridgewaystrade.com
                 </a>{" "}
                 or start a conversation through our live chat.
               </p>

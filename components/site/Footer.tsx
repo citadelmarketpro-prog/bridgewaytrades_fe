@@ -80,7 +80,7 @@ const Footer = () => {
               <FooterSection
                 title="CONTACT"
                 links={[
-                  { label: "support@bridgewaytrades.com", href: "mailto:support@bridgewaytrades.com" },
+                  { label: "support@bridgewaystrade.com", href: "mailto:support@bridgewaystrade.com" },
                 ]}
               />
             </div>

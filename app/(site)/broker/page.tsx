@@ -377,10 +377,10 @@ export default function BrokerPartnership() {
               hours.
             </p>
             <Link
-              href="mailto:support@bridgewaytrades.com"
+              href="mailto:support@bridgewaystrade.com"
               className="text-blue-700 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-medium transition"
             >
-              support@bridgewaytrades.com
+              support@bridgewaystrade.com
             </Link>
           </div>
         </section>

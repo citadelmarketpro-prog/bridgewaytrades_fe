@@ -276,7 +276,7 @@ export default function UserGuide() {
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-blue-600 font-bold">&#8226;</span>
-                  <span><strong>Email support</strong> — Reach us at support@bridgewaytrades.com</span>
+                  <span><strong>Email support</strong> — Reach us at support@bridgewaystrade.com</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-blue-600 font-bold">&#8226;</span>
