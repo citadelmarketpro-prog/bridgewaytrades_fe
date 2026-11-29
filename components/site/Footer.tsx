@@ -37,44 +37,60 @@ const Footer = () => {
           <div className="lg:col-span-9">
             <div className="space-y-6">
               <FooterSection
+                title="TRADES"
+                links={[
+                  { label: "Swing Trading", href: "/swing-trading" },
+                  { label: "Futures", href: "/futures" },
+                  { label: "Buy Options", href: "/option-trading" },
+                  { label: "Oil & Gas", href: "/oil-and-gas" },
+                ]}
+              />
+              <FooterSection
+                title="TOOLS"
+                links={[
+                  { label: "Option Copy Trading", href: "/option-copy-trading" },
+                  { label: "Stock and Advance Trading", href: "/advance-trading" },
+                  { label: "Buy Live Trading", href: "/trading-live" },
+                  { label: "Copy Trading", href: "/lead-traders" },
+                  { label: "AutoGuard™", href: "/autoguard" },
+                ]}
+              />
+              <FooterSection
+                title="COMPANY"
+                links={[
+                  { label: "About us", href: "/about" },
+                  { label: "Insurance", href: "/insurance" },
+                  { label: "Demo Account", href: "/register" },
+                  { label: "Leader", href: "/leader" },
+                  { label: "Affiliate", href: "/affiliate" },
+                  { label: "Broker", href: "/broker" },
+                ]}
+              />
+              <FooterSection
+                title="SUPPORT"
+                links={[
+                  { label: "Contact Us", href: "/contact" },
+                  { label: "System Status", href: "/system-status" },
+                  { label: "Latest market news", href: "/trade-news" },
+                  { label: "Refer a Friend", href: "/refer-a-friend" },
+                  { label: "FAQ", href: "/faq" },
+                  { label: "User Guide", href: "/user-guide" },
+                  { label: "Leader Guide", href: "/leader-guide" },
+                  { label: "Affiliate Guide", href: "/affiliate-guide" },
+                ]}
+              />
+              <FooterSection
                 title="LEGALS"
                 links={[
-                  { label: "Terms Of Service", href: "/terms-of-service" },
+                  { label: "Terms & Conditions", href: "/terms-of-service" },
                   { label: "Privacy Policy", href: "/privacy-policy" },
+                  { label: "AML Policy", href: "/aml-policy" },
+                  { label: "Regulations", href: "/regulations" },
                   { label: "Cookies Policy", href: "/cookies-policy" },
                   { label: "Risk Disclaimer", href: "/risk-disclaimer" },
                   { label: "Conflict of Interest Policy", href: "/conflict-of-interest" },
                   { label: "Declaration of Consent", href: "/declaration-of-consent" },
                   { label: "End-User License Agreement", href: "/end-user-license-agreement" },
-                ]}
-              />
-              <FooterSection
-                title="FEATURES"
-                links={[
-                  { label: "AutoGuard TM", href: "/autoguard" },
-                ]}
-              />
-              <FooterSection
-                title="RESOURCES"
-                links={[
-                  { label: "Affiliate Guide", href: "/affiliate-guide" },
-                  { label: "Leader Guide", href: "/leader-guide" },
-                  { label: "User Guide", href: "/user-guide" },
-                  { label: "FAQ", href: "/faq" },
-                ]}
-              />
-              <FooterSection
-                title="ABOUT US"
-                links={[
-                  { label: "Company", href: "/about" },
-                ]}
-              />
-              <FooterSection
-                title="PARTNERSHIPS"
-                links={[
-                  { label: "Leader", href: "/leader" },
-                  { label: "Affiliate", href: "/affiliate" },
-                  { label: "Broker", href: "/broker" },
                 ]}
               />
               <FooterSection

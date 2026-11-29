@@ -1,317 +1,218 @@
 ﻿"use client";
 
-import React from "react";
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { ChevronDown, Menu, X } from "lucide-react";
 
-type SimpleLink = { label: string; href: string };
-
+type DropdownLink = { label: string; sub: string; href: string };
 type NavItem =
   | { label: string; href: string; dropdown?: undefined }
-  | {
-      label: string;
-      href?: undefined;
-      dropdown: { groups: { heading?: string; links: SimpleLink[] }[] };
-    };
+  | { label: string; href?: undefined; dropdown: { heading: string; items: DropdownLink[] } };
 
-// Mirrors the footer's own link groups (components/site/Footer.tsx) so the
-// navbar and footer never drift out of sync with each other.
 const NAV_ITEMS: NavItem[] = [
   {
     label: "Company",
     dropdown: {
-      groups: [
-        {
-          heading: "About",
-          links: [
-            { label: "About us", href: "/about" },
-            { label: "AutoGuard™", href: "/autoguard" },
-          ],
-        },
-        {
-          heading: "Partnerships",
-          links: [
-            { label: "Leader", href: "/leader" },
-            { label: "Affiliate", href: "/affiliate" },
-            { label: "Broker", href: "/broker" },
-          ],
-        },
+      heading: "About",
+      items: [
+        { label: "About Us", sub: "Discover our story", href: "/about" },
+        { label: "Insurance", sub: "Protect your investments", href: "/insurance" },
+        { label: "Regulations", sub: "Compliance and security", href: "/regulations" },
+        { label: "Lead Traders", sub: "Meet our top-performing traders", href: "/lead-traders" },
+        { label: "Security", sub: "Your assets are protected", href: "/security" },
       ],
     },
   },
   {
-    label: "Resources",
+    label: "Mirror trading",
     dropdown: {
-      groups: [
-        {
-          links: [
-            { label: "Affiliate Guide", href: "/affiliate-guide" },
-            { label: "Leader Guide", href: "/leader-guide" },
-            { label: "User Guide", href: "/user-guide" },
-            { label: "FAQ", href: "/faq" },
-          ],
-        },
+      heading: "Trades",
+      items: [
+        { label: "Options copy trading", sub: "Copy top traders' options strategies", href: "/option-copy-trading" },
+        { label: "Advanced trading account above PDT", sub: "Trade with higher limits and features", href: "/advance-trading" },
+        { label: "Live trading interface", sub: "Real-time trading experience", href: "/trading-live" },
       ],
     },
   },
   {
-    label: "Legal",
+    label: "Stocks",
     dropdown: {
-      groups: [
-        {
-          links: [
-            { label: "Terms Of Service", href: "/terms-of-service" },
-            { label: "Privacy Policy", href: "/privacy-policy" },
-            { label: "Cookies Policy", href: "/cookies-policy" },
-            { label: "Risk Disclaimer", href: "/risk-disclaimer" },
-          ],
-        },
-        {
-          links: [
-            { label: "Conflict of Interest Policy", href: "/conflict-of-interest" },
-            { label: "Declaration of Consent", href: "/declaration-of-consent" },
-            { label: "End-User License Agreement", href: "/end-user-license-agreement" },
-          ],
-        },
+      heading: "Stocks",
+      items: [
+        { label: "Swing trading", sub: "Short-term stock trading strategies", href: "/swing-trading" },
+        { label: "Futures", sub: "Trade futures contracts", href: "/futures" },
+        { label: "Options", sub: "Leverage options for flexibility", href: "/option-trading" },
+        { label: "Oil and gas", sub: "Invest in energy sector assets", href: "/oil-and-gas" },
       ],
     },
   },
+  { label: "Software", href: "/software" },
+  { label: "Insight", href: "/insight" },
 ];
 
-const Navbar = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
-  const [mobileExpanded, setMobileExpanded] = React.useState<string | null>(null);
-  const [hovered, setHovered] = React.useState<string | null>(null);
-  const [scrolled, setScrolled] = React.useState(false);
+export default function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
 
-  React.useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  React.useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [mobileMenuOpen]);
+  }, [mobileOpen]);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? "bg-white/80 dark:bg-[#040b1f]/80 backdrop-blur-xl shadow-lg shadow-black/[0.03] dark:shadow-black/20 border-b border-gray-200/50 dark:border-white/[0.06]"
-          : "bg-transparent border-b border-transparent"
-      }`}
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between lg:h-20">
-          {/* Logo */}
-          <Link href="/" className="flex items-center shrink-0">
-            <Image
-              src="/logos/bridgewaystrade-wordmark-light.png"
-              alt="BridgewayTrades"
-              width={2161}
-              height={487}
-              priority
-              className="h-8 sm:h-9 lg:h-10 w-auto dark:hidden"
-            />
-            <Image
-              src="/logos/bridgewaystrade-wordmark-dark.png"
-              alt="BridgewayTrades"
-              width={2161}
-              height={487}
-              priority
-              className="hidden h-8 sm:h-9 lg:h-10 w-auto dark:block"
-            />
-          </Link>
+    // Fixed (not sticky): every site page reserves pt-16 / lg:pt-20 for it.
+    <header className="fixed top-0 inset-x-0 z-50 bg-[#0b2a6f] shadow-lg shadow-black/30">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 lg:h-20">
+        <Link href="/" className="shrink-0" onClick={() => setMobileOpen(false)}>
+          <Image
+            src="/logos/bridgewaystrade-wordmark-dark.png"
+            alt="BridgewayTrades"
+            width={2161}
+            height={487}
+            priority
+            className="h-9 lg:h-10 w-auto"
+          />
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden items-center gap-7 lg:flex">
-            {NAV_ITEMS.map((item) =>
-              item.dropdown ? (
-                <div
-                  key={item.label}
-                  className="relative"
-                  onMouseEnter={() => setHovered(item.label)}
-                  onMouseLeave={() => setHovered(null)}
-                >
-                  <button
-                    className="flex items-center gap-1 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 transition-colors hover:text-[var(--primary)] dark:hover:text-[var(--primary)]"
-                    aria-expanded={hovered === item.label}
-                  >
-                    {item.label}
-                    <ChevronDown className="h-3.5 w-3.5" />
-                  </button>
-
-                  {hovered === item.label && (
-                    <div className="absolute left-1/2 top-full z-10 w-max min-w-[220px] -translate-x-1/2 pt-3">
-                      <div className="flex gap-8 rounded-2xl border border-gray-200/70 dark:border-white/10 bg-white dark:bg-[#0a1733] p-5 shadow-xl shadow-black/10 dark:shadow-black/30">
-                        {item.dropdown.groups.map((group, gi) => (
-                          <div key={gi}>
-                            {group.heading && (
-                              <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500">
-                                {group.heading}
-                              </p>
-                            )}
-                            <ul className="flex flex-col gap-2">
-                              {group.links.map((l) => (
-                                <li key={l.label}>
-                                  <Link
-                                    href={l.href}
-                                    className="whitespace-nowrap text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-[var(--primary)] dark:hover:text-[var(--primary)]"
-                                  >
-                                    {l.label}
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="text-sm font-medium text-gray-600 dark:text-gray-300 transition-colors hover:text-[var(--primary)] dark:hover:text-[var(--primary)]"
-                >
-                  {item.label}
-                </Link>
-              )
-            )}
-          </div>
-
-          {/* Desktop Actions */}
-          <div className="hidden items-center gap-3 lg:flex">
-            <Link
-              href="/login"
-              className="rounded-full border border-gray-300 dark:border-white/20 bg-transparent px-5 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 transition-all hover:border-[var(--primary)] hover:text-[var(--primary)] dark:hover:border-[var(--primary)] dark:hover:text-[var(--primary)]"
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/register"
-              className="rounded-full bg-[var(--primary)] px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[var(--primary-hover)] hover:shadow-lg hover:shadow-blue-600/25 hover:-translate-y-0.5"
-            >
-              Get Started
-            </Link>
-          </div>
-
-          {/* Mobile Actions */}
-          <div className="flex items-center gap-2 sm:gap-2 lg:hidden">
-            <Link
-              href="/register"
-              className="rounded-full bg-[var(--primary)] px-4 sm:px-4 py-2 sm:py-2 text-[11px] sm:text-[10px] font-semibold text-white transition-all hover:bg-[var(--primary-hover)] whitespace-nowrap"
-            >
-              Get Started
-            </Link>
-
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex h-8 w-8 sm:h-9 sm:w-9 flex-col items-center justify-center gap-1 sm:gap-1.5 shrink-0"
-              aria-label="Toggle menu"
-            >
-              <span
-                className={`h-0.5 w-4.5 sm:w-5 bg-gray-600 dark:bg-gray-300 transition-all duration-300 ${
-                  mobileMenuOpen ? "translate-y-1.5 sm:translate-y-2 rotate-45" : ""
-                }`}
-              />
-              <span
-                className={`h-0.5 w-4.5 sm:w-5 bg-gray-600 dark:bg-gray-300 transition-all duration-300 ${
-                  mobileMenuOpen ? "opacity-0" : ""
-                }`}
-              />
-              <span
-                className={`h-0.5 w-4.5 sm:w-5 bg-gray-600 dark:bg-gray-300 transition-all duration-300 ${
-                  mobileMenuOpen ? "-translate-y-1.5 sm:-translate-y-2 -rotate-45" : ""
-                }`}
-              />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Menu - Animated slide */}
-      <div
-        className={`absolute left-0 right-0 top-full overflow-hidden transition-all duration-300 lg:hidden ${
-          mobileMenuOpen ? "max-h-[85vh] opacity-100 overflow-y-auto" : "max-h-0 opacity-0"
-        }`}
-      >
-        <div className="bg-white/95 dark:bg-[#040b1f]/95 backdrop-blur-xl px-4 py-5 shadow-xl border-b border-gray-200/50 dark:border-white/[0.06]">
-          <div className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) =>
-              item.dropdown ? (
-                <div key={item.label} className="border-b border-gray-200/60 dark:border-white/[0.06] last:border-b-0">
-                  <button
-                    onClick={() =>
-                      setMobileExpanded(mobileExpanded === item.label ? null : item.label)
-                    }
-                    className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-white/5"
-                  >
-                    {item.label}
-                    <ChevronDown
-                      className={`h-4 w-4 transition-transform ${
-                        mobileExpanded === item.label ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  {mobileExpanded === item.label && (
-                    <div className="flex flex-col gap-4 px-3 pb-3">
-                      {item.dropdown.groups.map((group, gi) => (
-                        <div key={gi}>
-                          {group.heading && (
-                            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500">
-                              {group.heading}
-                            </p>
-                          )}
-                          <div className="flex flex-col gap-1">
-                            {group.links.map((l) => (
-                              <Link
-                                key={l.label}
-                                href={l.href}
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="rounded-lg px-2 py-2 text-sm text-gray-600 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-white/5"
-                              >
-                                {l.label}
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-200 transition-colors hover:bg-blue-50 dark:hover:bg-white/5"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              )
-            )}
-            <div className="mt-2 border-t border-gray-200 dark:border-white/10 pt-3">
-              <Link
-                href="/login"
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-200 transition-colors hover:bg-blue-50 dark:hover:bg-white/5"
-                onClick={() => setMobileMenuOpen(false)}
+        {/* Desktop nav */}
+        <nav className="hidden lg:flex items-center gap-8">
+          {NAV_ITEMS.map((item) =>
+            item.dropdown ? (
+              <div
+                key={item.label}
+                className="relative"
+                onMouseEnter={() => setHoveredNav(item.label)}
+                onMouseLeave={() => setHoveredNav(null)}
               >
-                Sign In
+                <button
+                  className="flex items-center gap-1 text-sm font-medium text-white/80 hover:text-blue-300 transition-colors py-2"
+                  aria-expanded={hoveredNav === item.label}
+                  onClick={() => setHoveredNav(hoveredNav === item.label ? null : item.label)}
+                >
+                  {item.label}
+                  <ChevronDown className="w-4 h-4" />
+                </button>
+                {hoveredNav === item.label && (
+                  <div className="absolute top-full left-0 mt-1 bg-white shadow-xl rounded-b-lg p-5 w-[520px] max-w-[calc(100vw-2rem)] z-50 border-t-2 border-blue-500">
+                    <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-3">
+                      {item.dropdown.heading}
+                    </h4>
+                    <ul className="grid grid-cols-3 gap-3 list-none p-0 m-0">
+                      {item.dropdown.items.map((di) => (
+                        <li key={di.href}>
+                          <Link
+                            href={di.href}
+                            onClick={() => setHoveredNav(null)}
+                            className="block h-full p-3 rounded-lg bg-blue-50 hover:bg-blue-100 transition-colors no-underline"
+                          >
+                            <span className="text-sm font-medium text-gray-800 block">{di.label}</span>
+                            <span className="block text-xs text-gray-500 mt-0.5">{di.sub}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="text-sm font-medium text-white/80 hover:text-blue-300 transition-colors"
+              >
+                {item.label}
               </Link>
-            </div>
-          </div>
+            )
+          )}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <Link
+            href="/login"
+            className="hidden lg:inline-flex text-sm font-medium text-white/80 hover:text-blue-300 transition-colors"
+          >
+            Login
+          </Link>
+          <Link
+            href="/register"
+            className="inline-flex items-center px-3 py-1.5 sm:px-5 sm:py-2 bg-white text-blue-700 text-xs sm:text-sm font-semibold rounded-lg hover:bg-blue-50 transition-colors whitespace-nowrap"
+          >
+            Get Started
+          </Link>
+          <button
+            className="lg:hidden p-2 -mr-2 text-white/80"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </div>
-    </nav>
-  );
-};
 
-export default Navbar;
+      {/* Mobile drawer */}
+      {mobileOpen && (
+        <div className="lg:hidden bg-[#08225c] border-t border-white/10 px-4 pb-6 space-y-1 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+          {NAV_ITEMS.map((item) =>
+            item.dropdown ? (
+              <div key={item.label}>
+                <button
+                  className="w-full flex items-center justify-between py-3 text-sm font-medium text-white/80"
+                  onClick={() => setMobileExpanded(mobileExpanded === item.label ? null : item.label)}
+                  aria-expanded={mobileExpanded === item.label}
+                >
+                  {item.label}
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform ${mobileExpanded === item.label ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {mobileExpanded === item.label && (
+                  <div className="pl-3 space-y-1 mb-2">
+                    {item.dropdown.items.map((di) => (
+                      <Link
+                        key={di.href}
+                        href={di.href}
+                        className="block py-2 px-3 rounded-lg bg-white/10 text-sm text-white/80 no-underline"
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        {di.label}
+                        <span className="block text-xs text-white/50">{di.sub}</span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="block py-3 text-sm font-medium text-white/80 no-underline"
+                onClick={() => setMobileOpen(false)}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
+          <Link
+            href="/register"
+            className="block mt-3 text-center py-2.5 bg-white text-blue-700 text-sm font-semibold rounded-lg no-underline"
+            onClick={() => setMobileOpen(false)}
+          >
+            Get Started
+          </Link>
+          <Link
+            href="/login"
+            className="block mt-2 text-center py-2.5 border border-white/30 text-white text-sm font-semibold rounded-lg no-underline"
+            onClick={() => setMobileOpen(false)}
+          >
+            Login
+          </Link>
+        </div>
+      )}
+    </header>
+  );
+}

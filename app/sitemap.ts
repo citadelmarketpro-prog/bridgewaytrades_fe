@@ -17,8 +17,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/affiliate`,                           lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/affiliate-guide`,                     lastModified: now, changeFrequency: "monthly", priority: 0.6 },
 
+    // ── Company ──
+    { url: `${BASE}/insurance`,                           lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${BASE}/regulations`,                         lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${BASE}/lead-traders`,                        lastModified: now, changeFrequency: "weekly",  priority: 0.7 },
+    { url: `${BASE}/security`,                            lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${BASE}/software`,                            lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${BASE}/insight`,                             lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+
+    // ── Trading ──
+    { url: `${BASE}/option-copy-trading`,                 lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/advance-trading`,                     lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/trading-live`,                        lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/swing-trading`,                       lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/futures`,                             lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/option-trading`,                      lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/oil-and-gas`,                         lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+
     // ── Help ──
     { url: `${BASE}/user-guide`,                          lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${BASE}/contact`,                             lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${BASE}/system-status`,                       lastModified: now, changeFrequency: "daily",   priority: 0.4 },
+    { url: `${BASE}/trade-news`,                          lastModified: now, changeFrequency: "daily",   priority: 0.6 },
+    { url: `${BASE}/refer-a-friend`,                      lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${BASE}/faq`,                                 lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${BASE}/aml-policy`,                          lastModified: now, changeFrequency: "yearly",  priority: 0.3 },
 
     // ── Auth ──
     { url: `${BASE}/login`,                               lastModified: now, changeFrequency: "monthly", priority: 0.5 },
