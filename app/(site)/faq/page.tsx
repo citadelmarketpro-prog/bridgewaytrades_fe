@@ -19,7 +19,7 @@ export default function FAQPage() {
   return (
     <PagePreloader>
       <Navbar />
-      <main className="pt-16 lg:pt-20">
+      <main className="overflow-x-clip pt-16 lg:pt-20">
         <FAQMajor showHeader={true} />
         <Footer />
       </main>

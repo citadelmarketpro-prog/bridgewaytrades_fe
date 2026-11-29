@@ -78,7 +78,7 @@ export default function BecomeALeader() {
   return (
     <PagePreloader>
       <Navbar />
-      <main className="pt-16 lg:pt-20">
+      <main className="overflow-x-clip pt-16 lg:pt-20">
         {/* Hero Section - img1 */}
         <section className="py-16 lg:py-24 px-6">
           <div className="max-w-3xl mx-auto text-center">

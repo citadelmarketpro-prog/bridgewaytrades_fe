@@ -19,7 +19,7 @@ export default function AffiliateProgram() {
   return (
     <PagePreloader>
       <Navbar />
-      <main className="pt-16 lg:pt-20">
+      <main className="overflow-x-clip pt-16 lg:pt-20">
         <div className="max-w-4xl mx-auto px-6 py-12 lg:py-20">
           <div className="mb-12">
             <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">

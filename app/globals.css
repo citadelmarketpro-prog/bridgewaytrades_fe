@@ -817,6 +817,15 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Safety net: nothing may widen the page sideways on phones/tablets (mobile
+   browsers zoom out to fit, leaving an empty strip on the right). `clip`
+   rather than `hidden` so position: sticky keeps working. */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 button:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--primary);

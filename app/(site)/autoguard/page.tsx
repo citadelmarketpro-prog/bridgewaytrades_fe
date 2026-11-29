@@ -19,7 +19,7 @@ export default function AutoGuard() {
   return (
     <PagePreloader>
       <Navbar />
-      <main className="pt-16 lg:pt-20">
+      <main className="overflow-x-clip pt-16 lg:pt-20">
         {/* Hero Section */}
         <section className="relative overflow-hidden bg-white dark:bg-gray-900/50 py-24 lg:py-36">
           {/* Subtle dotted background pattern using theme variable */}

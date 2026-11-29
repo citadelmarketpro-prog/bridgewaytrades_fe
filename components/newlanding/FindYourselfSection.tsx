@@ -64,7 +64,7 @@ export default function FindYourselfSection() {
     <section className="py-14 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeUp>
-          <h2 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-gray-900 mb-10 leading-tight">
+          <h2 className="text-3xl sm:text-5xl lg:text-7xl font-extrabold text-gray-900 mb-10 leading-tight wrap-break-word">
             Find Yourself on BridgewayTrades
           </h2>
         </FadeUp>
@@ -118,7 +118,7 @@ export default function FindYourselfSection() {
               all four images are stacked on top of each other and crossfade
               via opacity as `active` changes, instead of scrolling. */}
           <div className="hidden lg:block">
-            <div className="sticky top-28 relative aspect-[4/3] rounded-2xl overflow-hidden bg-gray-100">
+            <div className="sticky top-28 aspect-[4/3] rounded-2xl overflow-hidden bg-gray-100">
               {SECTIONS.map((s, i) => (
                 <Image
                   key={s.image}

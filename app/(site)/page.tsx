@@ -123,7 +123,7 @@ export default function Home() {
         }}
       />
       <Navbar />
-      <main className="pt-16 lg:pt-20 font-sans bg-white landing-grid-bg">
+      <main className="overflow-x-clip pt-16 lg:pt-20 font-sans bg-white landing-grid-bg">
         <HeroSection />
         <PlatformSection />
         <AboutSection />
