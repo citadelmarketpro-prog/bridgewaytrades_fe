@@ -24,13 +24,13 @@ export const metadata: Metadata = {
   title: "Copy Futures, Options & Contracts with Precision",
   description:
     "BridgewayTrades lets you mirror real-time stock, futures, and options trades from top-performing experts. AutoGuard™ protection, AI signals, zero commission — start copy trading today.",
-  alternates: { canonical: "https://bridgewaytrades.com" },
+  alternates: { canonical: "https://bridgewaystrade.com" },
   openGraph: {
     title: "BridgewayTrades — Copy Futures, Options & Contracts with Precision",
     description:
       "Mirror real-time trades from top experts. AutoGuard™ risk management, AI signals, zero commission.",
-    url: "https://bridgewaytrades.com",
-    images: [{ url: "https://bridgewaytrades.com/opengraph-image.png", width: 1200, height: 630, alt: "BridgewayTrades Copy Trading Platform" }],
+    url: "https://bridgewaystrade.com",
+    images: [{ url: "https://bridgewaystrade.com/opengraph-image.png", width: 1200, height: 630, alt: "BridgewayTrades Copy Trading Platform" }],
   },
 };
 
@@ -45,12 +45,12 @@ export default function Home() {
             "@graph": [
               {
                 "@type": "Organization",
-                "@id": "https://bridgewaytrades.com/#organization",
+                "@id": "https://bridgewaystrade.com/#organization",
                 name: "BridgewayTrades",
-                url: "https://bridgewaytrades.com",
+                url: "https://bridgewaystrade.com",
                 logo: {
                   "@type": "ImageObject",
-                  url: "https://bridgewaytrades.com/android-chrome-512x512.png",
+                  url: "https://bridgewaystrade.com/android-chrome-512x512.png",
                 },
                 sameAs: [],
                 description:
@@ -58,26 +58,26 @@ export default function Home() {
               },
               {
                 "@type": "WebSite",
-                "@id": "https://bridgewaytrades.com/#website",
-                url: "https://bridgewaytrades.com",
+                "@id": "https://bridgewaystrade.com/#website",
+                url: "https://bridgewaystrade.com",
                 name: "BridgewayTrades",
-                publisher: { "@id": "https://bridgewaytrades.com/#organization" },
+                publisher: { "@id": "https://bridgewaystrade.com/#organization" },
                 potentialAction: {
                   "@type": "SearchAction",
                   target: {
                     "@type": "EntryPoint",
-                    urlTemplate: "https://bridgewaytrades.com/explore-traders?q={search_term_string}",
+                    urlTemplate: "https://bridgewaystrade.com/explore-traders?q={search_term_string}",
                   },
                   "query-input": "required name=search_term_string",
                 },
               },
               {
                 "@type": "WebPage",
-                "@id": "https://bridgewaytrades.com/#webpage",
-                url: "https://bridgewaytrades.com",
+                "@id": "https://bridgewaystrade.com/#webpage",
+                url: "https://bridgewaystrade.com",
                 name: "BridgewayTrades — Copy Futures, Options & Contracts with Precision",
-                isPartOf: { "@id": "https://bridgewaytrades.com/#website" },
-                about: { "@id": "https://bridgewaytrades.com/#organization" },
+                isPartOf: { "@id": "https://bridgewaystrade.com/#website" },
+                about: { "@id": "https://bridgewaystrade.com/#organization" },
                 description:
                   "Mirror real-time stock and options trades from top-performing traders. Precision, flexibility, and transparency — straight to your fingertips.",
               },

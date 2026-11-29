@@ -7,11 +7,11 @@ import PagePreloader from "@/components/PagePreloader";
 export const metadata: Metadata = {
   title: "BridgewayTrades Affiliate Programme",
   description: "Earn commissions by referring traders to BridgewayTrades. Join the BridgewayTrades affiliate programme, get your unique link, and grow your income by sharing the best copy trading platform.",
-  alternates: { canonical: "https://bridgewaytrades.com/affiliate" },
+  alternates: { canonical: "https://bridgewaystrade.com/affiliate" },
   openGraph: {
     title: "BridgewayTrades Affiliate Programme",
     description: "Refer traders to BridgewayTrades and earn commissions on every referral.",
-    url: "https://bridgewaytrades.com/affiliate",
+    url: "https://bridgewaystrade.com/affiliate",
   },
 };
 

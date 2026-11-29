@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   ArrowRight,
 } from "lucide-react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "next-themes";
 
@@ -117,8 +118,24 @@ const OnboardingLoading = () => {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.2 }}
               >
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
-                  <span className="text-blue-600">BRIDGEWAY</span>TRADES
+                <h1 className="flex justify-center">
+                  <span className="sr-only">BridgewayTrades</span>
+                  <Image
+                    src="/logos/bridgewaytrades-wordmark-light.png"
+                    alt=""
+                    width={2161}
+                    height={487}
+                    priority
+                    className="h-12 sm:h-14 w-auto dark:hidden"
+                  />
+                  <Image
+                    src="/logos/bridgewaytrades-wordmark-dark.png"
+                    alt=""
+                    width={2161}
+                    height={487}
+                    priority
+                    className="hidden h-12 sm:h-14 w-auto dark:block"
+                  />
                 </h1>
               </motion.div>
 

@@ -7,12 +7,12 @@ import PagePreloader from "@/components/PagePreloader";
 export const metadata: Metadata = {
   title: "Conflict of Interest Policy — BridgewayTrades",
   description: "BridgewayTrades's conflict of interest policy outlines how we identify and manage conflicts to protect our users and maintain platform integrity.",
-  alternates: { canonical: "https://bridgewaytrades.com/conflict-of-interest" },
+  alternates: { canonical: "https://bridgewaystrade.com/conflict-of-interest" },
   robots: { index: true, follow: false },
   openGraph: {
     title: "Conflict of Interest Policy — BridgewayTrades",
     description: "How BridgewayTrades identifies and manages conflicts of interest.",
-    url: "https://bridgewaytrades.com/conflict-of-interest",
+    url: "https://bridgewaystrade.com/conflict-of-interest",
   },
 };
 

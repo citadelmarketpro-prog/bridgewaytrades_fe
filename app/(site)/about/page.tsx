@@ -8,11 +8,11 @@ import Image from "next/image";
 export const metadata: Metadata = {
   title: "About BridgewayTrades",
   description: "Learn about BridgewayTrades — our mission to democratise copy trading for futures, options, and contracts. Meet the team building precision, transparency, and zero-commission trading.",
-  alternates: { canonical: "https://bridgewaytrades.com/about" },
+  alternates: { canonical: "https://bridgewaystrade.com/about" },
   openGraph: {
     title: "About BridgewayTrades",
     description: "Our mission to democratise copy trading. Meet the team behind BridgewayTrades.",
-    url: "https://bridgewaytrades.com/about",
+    url: "https://bridgewaystrade.com/about",
   },
 };
 

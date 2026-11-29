@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Apple, MoreVertical, Share, Smartphone, X } from "lucide-react";
 import { canPromptNatively, triggerNativeInstall } from "@/lib/pwaInstall";
 
-const SITE_URL = "bridgewaytrades.com";
+const SITE_URL = "bridgewaystrade.com";
 
 function Step({ n, children }: { n: number; children: React.ReactNode }) {
   return (
@@ -118,7 +118,7 @@ export default function GetAppSection() {
 
   return (
     <div className="block sm:hidden">
-      <p className="mb-2 text-xs font-bold uppercase tracking-wider">Get App</p>
+      <p className="mb-2 text-xs font-bold uppercase tracking-wider text-white">Get App</p>
       <button
         onClick={() => setShowModal(true)}
         className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] transition-colors px-5 py-2.5 text-sm font-bold text-white"

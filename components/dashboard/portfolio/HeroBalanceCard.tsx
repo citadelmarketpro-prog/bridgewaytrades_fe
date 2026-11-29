@@ -78,8 +78,8 @@ export default function HeroBalanceCard({ totalBalance, totalProfits, balance, i
           <Image
             src={isDark ? "/logos/bridgewaytrades-wordmark-dark.png" : "/logos/bridgewaytrades-wordmark-light.png"}
             alt="BridgewayTrades"
-            width={2275}
-            height={427}
+            width={2161}
+            height={487}
             className="h-4 w-auto"
           />
           {isVerified && (

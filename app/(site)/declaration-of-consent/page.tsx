@@ -7,12 +7,12 @@ import PagePreloader from "@/components/PagePreloader";
 export const metadata: Metadata = {
   title: "Declaration of Consent — BridgewayTrades",
   description: "BridgewayTrades's declaration of consent document covering data processing, marketing communications, and user rights under applicable privacy regulations.",
-  alternates: { canonical: "https://bridgewaytrades.com/declaration-of-consent" },
+  alternates: { canonical: "https://bridgewaystrade.com/declaration-of-consent" },
   robots: { index: true, follow: false },
   openGraph: {
     title: "Declaration of Consent — BridgewayTrades",
     description: "BridgewayTrades consent document for data processing and user rights.",
-    url: "https://bridgewaytrades.com/declaration-of-consent",
+    url: "https://bridgewaystrade.com/declaration-of-consent",
   },
 };
 

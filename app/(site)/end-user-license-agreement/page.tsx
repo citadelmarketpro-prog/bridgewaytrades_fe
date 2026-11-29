@@ -7,12 +7,12 @@ import PagePreloader from "@/components/PagePreloader";
 export const metadata: Metadata = {
   title: "End User License Agreement — BridgewayTrades",
   description: "Read the BridgewayTrades EULA governing your licence to use the BridgewayTrades copy trading application, including permitted uses and restrictions.",
-  alternates: { canonical: "https://bridgewaytrades.com/end-user-license-agreement" },
+  alternates: { canonical: "https://bridgewaystrade.com/end-user-license-agreement" },
   robots: { index: true, follow: false },
   openGraph: {
     title: "End User License Agreement — BridgewayTrades",
     description: "The EULA governing your licence to use the BridgewayTrades application.",
-    url: "https://bridgewaytrades.com/end-user-license-agreement",
+    url: "https://bridgewaystrade.com/end-user-license-agreement",
   },
 };
 

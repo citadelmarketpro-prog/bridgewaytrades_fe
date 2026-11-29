@@ -19,7 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://bridgewaytrades.com"),
+  metadataBase: new URL("https://bridgewaystrade.com"),
   title: {
     default: "BridgewayTrades — Copy Futures, Options & Contracts with Precision",
     template: "%s | BridgewayTrades",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     "futures copy trading",
     "options copy trading",
   ],
-  authors: [{ name: "BridgewayTrades", url: "https://bridgewaytrades.com" }],
+  authors: [{ name: "BridgewayTrades", url: "https://bridgewaystrade.com" }],
   creator: "BridgewayTrades",
   publisher: "BridgewayTrades",
   category: "Finance",
@@ -60,18 +60,18 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://bridgewaytrades.com",
+    canonical: "https://bridgewaystrade.com",
   },
   openGraph: {
     type: "website",
-    url: "https://bridgewaytrades.com",
+    url: "https://bridgewaystrade.com",
     siteName: "BridgewayTrades",
     title: "BridgewayTrades — Copy Futures, Options & Contracts with Precision",
     description:
       "Mirror real-time stock and options trades from top-performing traders. Precision, flexibility, and transparency — straight to your fingertips.",
     images: [
       {
-        url: "https://bridgewaytrades.com/og-image.png",
+        url: "https://bridgewaystrade.com/og-image.png",
         width: 1200,
         height: 630,
         alt: "BridgewayTrades — Copy Trading Platform",
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     title: "BridgewayTrades — Copy Futures, Options & Contracts with Precision",
     description:
       "Mirror real-time stock and options trades from top-performing traders. Precision, flexibility, and transparency — straight to your fingertips.",
-    images: ["https://bridgewaytrades.com/og-image.png"],
+    images: ["https://bridgewaystrade.com/og-image.png"],
   },
   icons: {
     icon: [

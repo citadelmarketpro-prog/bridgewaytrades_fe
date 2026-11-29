@@ -17,16 +17,16 @@ export default function Preloader() {
         <Image
           src="/logos/bridgewaytrades-wordmark-light.png"
           alt="BridgewayTrades"
-          width={2275}
-          height={427}
+          width={2161}
+          height={487}
           priority
           className="h-14 sm:h-16 md:h-20 w-auto dark:hidden"
         />
         <Image
           src="/logos/bridgewaytrades-wordmark-dark.png"
           alt="BridgewayTrades"
-          width={2275}
-          height={427}
+          width={2161}
+          height={487}
           priority
           className="hidden h-14 sm:h-16 md:h-20 w-auto dark:block"
         />

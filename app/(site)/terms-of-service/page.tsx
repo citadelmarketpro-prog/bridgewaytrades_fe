@@ -7,12 +7,12 @@ import PagePreloader from "@/components/PagePreloader";
 export const metadata: Metadata = {
   title: "Terms of Service — BridgewayTrades",
   description: "Read the BridgewayTrades Terms of Service governing your use of our copy trading platform, including account terms, trading rules, and user obligations.",
-  alternates: { canonical: "https://bridgewaytrades.com/terms-of-service" },
+  alternates: { canonical: "https://bridgewaystrade.com/terms-of-service" },
   robots: { index: true, follow: false },
   openGraph: {
     title: "Terms of Service — BridgewayTrades",
     description: "The terms governing your use of the BridgewayTrades copy trading platform.",
-    url: "https://bridgewaytrades.com/terms-of-service",
+    url: "https://bridgewaystrade.com/terms-of-service",
   },
 };
 

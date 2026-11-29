@@ -7,12 +7,12 @@ import PagePreloader from "@/components/PagePreloader";
 export const metadata: Metadata = {
   title: "Privacy Policy — BridgewayTrades",
   description: "Read the BridgewayTrades Privacy Policy to understand how we collect, use, and protect your personal data when you use our copy trading platform.",
-  alternates: { canonical: "https://bridgewaytrades.com/privacy-policy" },
+  alternates: { canonical: "https://bridgewaystrade.com/privacy-policy" },
   robots: { index: true, follow: false },
   openGraph: {
     title: "Privacy Policy — BridgewayTrades",
     description: "How BridgewayTrades collects, uses, and protects your personal data.",
-    url: "https://bridgewaytrades.com/privacy-policy",
+    url: "https://bridgewaystrade.com/privacy-policy",
   },
 };
 

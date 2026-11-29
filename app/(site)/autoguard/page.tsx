@@ -7,11 +7,11 @@ import PagePreloader from "@/components/PagePreloader";
 export const metadata: Metadata = {
   title: "AutoGuard™ — BridgewayTrades Risk Management",
   description: "AutoGuard™ by BridgewayTrades automatically applies stop-loss, trailing stops, and position-size limits to every copied trade. Protect your capital while you copy the best traders.",
-  alternates: { canonical: "https://bridgewaytrades.com/autoguard" },
+  alternates: { canonical: "https://bridgewaystrade.com/autoguard" },
   openGraph: {
     title: "AutoGuard™ — BridgewayTrades Risk Management",
     description: "Automatic risk protection built into every copied trade on BridgewayTrades.",
-    url: "https://bridgewaytrades.com/autoguard",
+    url: "https://bridgewaystrade.com/autoguard",
   },
 };
 

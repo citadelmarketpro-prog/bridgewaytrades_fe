@@ -7,11 +7,11 @@ import PagePreloader from "@/components/PagePreloader";
 export const metadata: Metadata = {
   title: "Broker Integrations — BridgewayTrades",
   description: "BridgewayTrades integrates with E-Trade, Webull, TD Ameritrade, Interactive Brokers, Schwab, and more. Connect your existing broker account and start copy trading instantly.",
-  alternates: { canonical: "https://bridgewaytrades.com/broker" },
+  alternates: { canonical: "https://bridgewaystrade.com/broker" },
   openGraph: {
     title: "Broker Integrations — BridgewayTrades",
     description: "Connect E-Trade, Webull, Schwab, and more to start copy trading on BridgewayTrades.",
-    url: "https://bridgewaytrades.com/broker",
+    url: "https://bridgewaystrade.com/broker",
   },
 };
 

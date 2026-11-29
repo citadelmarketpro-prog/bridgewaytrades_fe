@@ -86,8 +86,8 @@ export default function TopNav({ user }: TopNavProps) {
             <Image
               src={isDark ? "/logos/bridgewaytrades-wordmark-dark.png" : "/logos/bridgewaytrades-wordmark-light.png"}
               alt="BridgewayTrades"
-              width={2275}
-              height={427}
+              width={2161}
+              height={487}
               className="h-7 w-auto"
             />
           </Link>

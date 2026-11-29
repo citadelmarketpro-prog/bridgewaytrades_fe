@@ -7,12 +7,12 @@ import PagePreloader from "@/components/PagePreloader";
 export const metadata: Metadata = {
   title: "Cookies Policy — BridgewayTrades",
   description: "Learn how BridgewayTrades uses cookies and similar technologies to improve your experience on our copy trading platform.",
-  alternates: { canonical: "https://bridgewaytrades.com/cookies-policy" },
+  alternates: { canonical: "https://bridgewaystrade.com/cookies-policy" },
   robots: { index: true, follow: false },
   openGraph: {
     title: "Cookies Policy — BridgewayTrades",
     description: "How BridgewayTrades uses cookies on our copy trading platform.",
-    url: "https://bridgewaytrades.com/cookies-policy",
+    url: "https://bridgewaystrade.com/cookies-policy",
   },
 };
 

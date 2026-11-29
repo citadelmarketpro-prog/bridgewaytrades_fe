@@ -7,12 +7,12 @@ import PagePreloader from "@/components/PagePreloader";
 export const metadata: Metadata = {
   title: "Risk Disclaimer — BridgewayTrades",
   description: "Important risk information for BridgewayTrades users. Copy trading and derivatives involve substantial risk of loss. Read this disclaimer before using BridgewayTrades.",
-  alternates: { canonical: "https://bridgewaytrades.com/risk-disclaimer" },
+  alternates: { canonical: "https://bridgewaystrade.com/risk-disclaimer" },
   robots: { index: true, follow: false },
   openGraph: {
     title: "Risk Disclaimer — BridgewayTrades",
     description: "Important risk information for BridgewayTrades copy trading users.",
-    url: "https://bridgewaytrades.com/risk-disclaimer",
+    url: "https://bridgewaystrade.com/risk-disclaimer",
   },
 };
 

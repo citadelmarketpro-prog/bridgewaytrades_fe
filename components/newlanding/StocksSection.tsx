@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { FadeUp, ZoomIn, TiltCard } from "./motion";
-import StockMarketWidget from "./StockMarketWidget";
 
 const stocks = [
   {
@@ -49,12 +48,6 @@ export default function StocksSection() {
             </ZoomIn>
           ))}
         </ul>
-
-        <FadeUp>
-          <div className="rounded-2xl overflow-hidden border border-[#333]">
-            <StockMarketWidget />
-          </div>
-        </FadeUp>
       </div>
     </section>
   );

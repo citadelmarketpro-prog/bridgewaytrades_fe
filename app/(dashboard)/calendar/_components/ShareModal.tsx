@@ -132,10 +132,15 @@ export default function ShareModal({ isOpen, onClose, year, month, dailyPnl, sum
           {/* Exportable card — everything inside this div is what gets PNG'd */}
           <div ref={cardRef} className="rounded-xl p-5 min-w-135 w-135" style={{ background: "#0a1733", border: "1px solid rgba(0, 82, 255,0.14)" }}>
             <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0052ff]" />
-                <span className="text-[10px] font-bold tracking-wider text-gray-300">BRIDGEWAYTRADES</span>
-              </div>
+              {/* plain <img> (same-origin) so html-to-image can inline it in the PNG */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logos/bridgewaytrades-wordmark-dark.png"
+                alt="BridgewayTrades"
+                width={2161}
+                height={487}
+                className="h-6 w-auto"
+              />
               <span className={`text-[10px] ${CARD_LABEL_COLOR}`}>
                 Live &middot; Monthly &middot; My Trading &middot; {MONTH_NAMES[month - 1].slice(0, 3)} {year}
               </span>

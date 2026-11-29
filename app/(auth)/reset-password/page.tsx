@@ -242,8 +242,8 @@ function ResetPasswordContent() {
       >
         {/* Logo */}
         <Link href="/" className="flex items-center gap-0">
-          <Image src="/logos/bridgewaytrades-wordmark-light.png" alt="BridgewayTrades" width={2275} height={427} className="h-8 w-auto dark:hidden" />
-          <Image src="/logos/bridgewaytrades-wordmark-dark.png" alt="BridgewayTrades" width={2275} height={427} className="hidden h-8 w-auto dark:block" />
+          <Image src="/logos/bridgewaytrades-wordmark-light.png" alt="BridgewayTrades" width={2161} height={487} className="h-8 w-auto dark:hidden" />
+          <Image src="/logos/bridgewaytrades-wordmark-dark.png" alt="BridgewayTrades" width={2161} height={487} className="hidden h-8 w-auto dark:block" />
         </Link>
 
         <div className="space-y-2">

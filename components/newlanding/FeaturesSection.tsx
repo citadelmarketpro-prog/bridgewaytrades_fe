@@ -1,4 +1,7 @@
-import { FadeUp, ZoomIn } from "./motion";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { FadeUp } from "./motion";
 
 const features = [
   {
@@ -17,38 +20,86 @@ const features = [
     head: "Real-Time Data & Smart Alerts",
     body: "Stay in control with live price feeds and customizable alerts. Get notified of price movements or trade activity the moment it happens — no delays, no missed opportunities.",
   },
+  {
+    head: "Seamless trading with secure funding options",
+    body: "Fund your account quickly and securely with a variety of trusted payment methods. Our platform ensures your deposits and withdrawals are processed efficiently, so you can focus on trading with confidence and peace of mind.",
+  },
 ];
 
 export default function FeaturesSection() {
+  const [active, setActive] = useState(0);
+  const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const idx = sectionRefs.current.findIndex((el) => el === entry.target);
+            if (idx !== -1) setActive(idx);
+          }
+        }
+      },
+      { rootMargin: "-40% 0px -50% 0px", threshold: 0 },
+    );
+
+    sectionRefs.current.forEach((el) => {
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  function scrollToSection(i: number) {
+    sectionRefs.current[i]?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   return (
     <section className="py-14 sm:py-20 bg-blue-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
-          {features.map((f, i) => (
-            <ZoomIn key={i} delay={0.08 * i}>
-              <div>
-                <h3 className="text-gray-900 font-extrabold text-lg mt-0 mb-2">{f.head}</h3>
-                <p className="text-gray-700 text-sm leading-relaxed">{f.body}</p>
-              </div>
-            </ZoomIn>
-          ))}
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8 lg:gap-16">
+          {/* Sticky nav */}
+          <nav className="hidden lg:block">
+            <ul className="sticky top-28 flex flex-col gap-1 border-l border-gray-300">
+              {features.map((f, i) => (
+                <li key={f.head}>
+                  <button
+                    onClick={() => scrollToSection(i)}
+                    className={`block w-full text-left pl-5 py-3 -ml-px border-l-2 text-sm font-semibold transition-colors ${
+                      active === i
+                        ? "border-blue-600 text-gray-900"
+                        : "border-transparent text-gray-400 hover:text-gray-600"
+                    }`}
+                  >
+                    {f.head}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        <FadeUp delay={0.1}>
-          <div className="mb-8">
-            <h3 className="text-gray-900 font-extrabold text-lg mt-0 mb-2">
-              Seamless trading with secure funding options
-            </h3>
-            <p className="text-gray-700 text-sm leading-relaxed">
-              Fund your account quickly and securely with a variety of trusted payment methods. Our platform ensures your deposits and withdrawals are processed efficiently, so you can focus on trading with confidence and peace of mind.
-            </p>
+          {/* Stacked content */}
+          <div className="flex flex-col gap-16 lg:gap-24">
+            {features.map((f, i) => (
+              <div
+                key={f.head}
+                ref={(el) => {
+                  sectionRefs.current[i] = el;
+                }}
+              >
+                <FadeUp>
+                  <h3 className="text-gray-900 font-extrabold text-2xl sm:text-3xl mt-0 mb-3">{f.head}</h3>
+                  <p className="text-gray-700 text-sm sm:text-base leading-relaxed">{f.body}</p>
+                </FadeUp>
+              </div>
+            ))}
           </div>
-        </FadeUp>
+        </div>
       </div>
 
       {/* Scrolling payment strip */}
       <div
-        className="relative overflow-hidden w-full h-28"
+        className="relative overflow-hidden w-full h-28 mt-10"
         style={{
           WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
           maskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",

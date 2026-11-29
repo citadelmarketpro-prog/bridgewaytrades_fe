@@ -8,11 +8,11 @@ import FAQMajor from "@/components/site/FAQMajor";
 export const metadata: Metadata = {
   title: "User Guide — Getting Started with BridgewayTrades",
   description: "Learn how to use BridgewayTrades: create your account, verify your identity, fund your wallet, choose a Leader Trader, and start copy trading in minutes.",
-  alternates: { canonical: "https://bridgewaytrades.com/user-guide" },
+  alternates: { canonical: "https://bridgewaystrade.com/user-guide" },
   openGraph: {
     title: "BridgewayTrades User Guide",
     description: "Step-by-step guide to getting started with copy trading on BridgewayTrades.",
-    url: "https://bridgewaytrades.com/user-guide",
+    url: "https://bridgewaystrade.com/user-guide",
   },
 };
 

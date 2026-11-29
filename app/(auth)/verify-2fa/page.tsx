@@ -118,8 +118,8 @@ function Verify2FAContent() {
         >
           {/* Logo */}
           <Link href="/" className="inline-block mb-4">
-            <Image src="/logos/bridgewaytrades-wordmark-light.png" alt="BridgewayTrades" width={2275} height={427} className="h-8 w-auto mx-auto dark:hidden" />
-            <Image src="/logos/bridgewaytrades-wordmark-dark.png" alt="BridgewayTrades" width={2275} height={427} className="hidden h-8 w-auto mx-auto dark:block" />
+            <Image src="/logos/bridgewaytrades-wordmark-light.png" alt="BridgewayTrades" width={2161} height={487} className="h-8 w-auto mx-auto dark:hidden" />
+            <Image src="/logos/bridgewaytrades-wordmark-dark.png" alt="BridgewayTrades" width={2161} height={487} className="hidden h-8 w-auto mx-auto dark:block" />
           </Link>
 
           <div className="w-20 h-20 bg-blue-100 dark:bg-blue-500/20 rounded-full flex items-center justify-center mx-auto">

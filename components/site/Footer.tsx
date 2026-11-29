@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useTheme } from "next-themes";
 import GetAppSection from "./GetAppSection";
 
 interface FooterLink {
@@ -12,11 +11,8 @@ interface FooterLink {
 }
 
 const Footer = () => {
-  const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === "dark";
-
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--surface)] py-8 lg:py-10">
+    <footer className="border-t border-white/10 bg-[#0a1733] py-8 lg:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top Section with Logo and Links */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -24,14 +20,14 @@ const Footer = () => {
           <div className="lg:col-span-3">
             <div className="mb-4">
               <Image
-                src={isDark ? "/logos/bridgewaytrades-wordmark-dark.png" : "/logos/bridgewaytrades-wordmark-light.png"}
+                src="/logos/bridgewaytrades-wordmark-dark.png"
                 alt="BridgewayTrades"
-                width={2275}
-                height={427}
+                width={2161}
+                height={487}
                 className="h-9 w-auto"
               />
             </div>
-            <p className="mb-4 text-sm text-[var(--foreground-muted)]">
+            <p className="mb-4 text-sm text-[#93aedd]">
               Copy trade with BridgewayTrades
             </p>
         <GetAppSection />
@@ -92,8 +88,8 @@ const Footer = () => {
         </div>
 
         {/* Disclaimer */}
-        <div className="mt-8 border-t border-[var(--border)] pt-8">
-          <div className="space-y-4 text-xs leading-relaxed text-[var(--foreground-muted)]">
+        <div className="mt-8 border-t border-white/10 pt-8">
+          <div className="space-y-4 text-xs leading-relaxed text-[#93aedd]">
             <p>
               Disclaimer: BRIDGEWAYTRADES ( CRD # 147179/SEC#:801-69167 ), a
               Financial Services Company authorised and regulated by the
@@ -163,16 +159,16 @@ const FooterSection = ({ title, links }: FooterSectionProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="border-b border-[var(--border)] pb-4 last:border-b-0">
+    <div className="border-b border-white/10 pb-4 last:border-b-0">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="flex w-full items-center justify-between py-2 text-left"
       >
-        <span className="text-xs font-bold uppercase tracking-wider">
+        <span className="text-xs font-bold uppercase tracking-wider text-white">
           {title}
         </span>
         <span
-          className={`flex h-6 w-6 items-center justify-center rounded border border-[var(--foreground)] transition-transform duration-300 ${
+          className={`flex h-6 w-6 items-center justify-center rounded border border-white/30 text-white transition-transform duration-300 ${
             isOpen ? "rotate-180" : ""
           }`}
         >
@@ -203,7 +199,7 @@ const FooterSection = ({ title, links }: FooterSectionProps) => {
             <li key={index}>
               <Link
                 href={link.href}
-                className="text-sm text-[var(--foreground-muted)] transition-colors hover:text-[var(--primary)]"
+                className="text-sm text-[#93aedd] transition-colors hover:text-[#5b8dff]"
               >
                 {link.label}
               </Link>

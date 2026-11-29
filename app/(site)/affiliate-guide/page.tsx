@@ -7,11 +7,11 @@ import PagePreloader from "@/components/PagePreloader";
 export const metadata: Metadata = {
   title: "Affiliate Guide — How to Earn with BridgewayTrades",
   description: "Step-by-step guide to earning commissions as a BridgewayTrades affiliate. Learn how to share your referral link, track conversions, and maximise your affiliate income.",
-  alternates: { canonical: "https://bridgewaytrades.com/affiliate-guide" },
+  alternates: { canonical: "https://bridgewaystrade.com/affiliate-guide" },
   openGraph: {
     title: "BridgewayTrades Affiliate Guide",
     description: "How to earn commissions as a BridgewayTrades affiliate — step-by-step.",
-    url: "https://bridgewaytrades.com/affiliate-guide",
+    url: "https://bridgewaystrade.com/affiliate-guide",
   },
 };
 

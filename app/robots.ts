@@ -30,6 +30,6 @@ export default function robots(): MetadataRoute.Robots {
         ],
       },
     ],
-    sitemap: "https://bridgewaytrades.com/sitemap.xml",
+    sitemap: "https://bridgewaystrade.com/sitemap.xml",
   };
 }
