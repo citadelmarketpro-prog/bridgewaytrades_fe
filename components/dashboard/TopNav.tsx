@@ -84,7 +84,7 @@ export default function TopNav({ user }: TopNavProps) {
           {/* Logo */}
           <Link href="/" className="flex items-center">
             <Image
-              src={isDark ? "/logos/bridgewaytrades-wordmark-dark.png" : "/logos/bridgewaytrades-wordmark-light.png"}
+              src={isDark ? "/logos/bridgewaystrade-wordmark-dark.png" : "/logos/bridgewaystrade-wordmark-light.png"}
               alt="BridgewayTrades"
               width={2161}
               height={487}

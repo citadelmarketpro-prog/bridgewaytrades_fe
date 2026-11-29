@@ -20,7 +20,7 @@ const Footer = () => {
           <div className="lg:col-span-3">
             <div className="mb-4">
               <Image
-                src="/logos/bridgewaytrades-wordmark-dark.png"
+                src="/logos/bridgewaystrade-wordmark-dark.png"
                 alt="BridgewayTrades"
                 width={2161}
                 height={487}

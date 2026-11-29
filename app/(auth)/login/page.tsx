@@ -103,8 +103,8 @@ export default function LoginPage() {
             href="/"
             className="flex mb-10 self-center items-center"
           >
-            <Image src="/logos/bridgewaytrades-wordmark-light.png" alt="BridgewayTrades" width={2161} height={487} className="h-8 md:h-10 w-auto dark:hidden" />
-            <Image src="/logos/bridgewaytrades-wordmark-dark.png" alt="BridgewayTrades" width={2161} height={487} className="hidden h-8 md:h-10 w-auto dark:block" />
+            <Image src="/logos/bridgewaystrade-wordmark-light.png" alt="BridgewayTrades" width={2161} height={487} className="h-8 md:h-10 w-auto dark:hidden" />
+            <Image src="/logos/bridgewaystrade-wordmark-dark.png" alt="BridgewayTrades" width={2161} height={487} className="hidden h-8 md:h-10 w-auto dark:block" />
           </Link>
 
           <div className="flex items-center justify-between">

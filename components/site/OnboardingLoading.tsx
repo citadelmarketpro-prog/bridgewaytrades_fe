@@ -121,7 +121,7 @@ const OnboardingLoading = () => {
                 <h1 className="flex justify-center">
                   <span className="sr-only">BridgewayTrades</span>
                   <Image
-                    src="/logos/bridgewaytrades-wordmark-light.png"
+                    src="/logos/bridgewaystrade-wordmark-light.png"
                     alt=""
                     width={2161}
                     height={487}
@@ -129,7 +129,7 @@ const OnboardingLoading = () => {
                     className="h-12 sm:h-14 w-auto dark:hidden"
                   />
                   <Image
-                    src="/logos/bridgewaytrades-wordmark-dark.png"
+                    src="/logos/bridgewaystrade-wordmark-dark.png"
                     alt=""
                     width={2161}
                     height={487}

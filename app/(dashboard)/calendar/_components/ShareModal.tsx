@@ -135,7 +135,7 @@ export default function ShareModal({ isOpen, onClose, year, month, dailyPnl, sum
               {/* plain <img> (same-origin) so html-to-image can inline it in the PNG */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/logos/bridgewaytrades-wordmark-dark.png"
+                src="/logos/bridgewaystrade-wordmark-dark.png"
                 alt="BridgewayTrades"
                 width={2161}
                 height={487}

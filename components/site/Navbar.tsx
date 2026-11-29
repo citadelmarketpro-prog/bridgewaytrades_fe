@@ -111,7 +111,7 @@ const Navbar = () => {
           {/* Logo */}
           <Link href="/" className="flex items-center shrink-0">
             <Image
-              src="/logos/bridgewaytrades-wordmark-light.png"
+              src="/logos/bridgewaystrade-wordmark-light.png"
               alt="BridgewayTrades"
               width={2161}
               height={487}
@@ -119,7 +119,7 @@ const Navbar = () => {
               className="h-8 sm:h-9 lg:h-10 w-auto dark:hidden"
             />
             <Image
-              src="/logos/bridgewaytrades-wordmark-dark.png"
+              src="/logos/bridgewaystrade-wordmark-dark.png"
               alt="BridgewayTrades"
               width={2161}
               height={487}

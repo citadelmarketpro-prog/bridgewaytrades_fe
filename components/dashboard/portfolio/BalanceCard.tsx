@@ -48,7 +48,7 @@ export default function BalanceCard({
         {/* Header row */}
         <div className="flex items-center justify-between px-5 pt-5 pb-2">
           <div className="flex flex-col gap-1">
-            <Image src="/logos/bridgewaytrades-wordmark-dark.png" alt="BridgewayTrades" width={2161} height={487} className="h-4 w-auto" />
+            <Image src="/logos/bridgewaystrade-wordmark-dark.png" alt="BridgewayTrades" width={2161} height={487} className="h-4 w-auto" />
             {isVerified && (
               <div className="flex items-center gap-1 rounded-full px-2 py-0.5 w-fit" style={{ background: "rgba(0, 82, 255,0.15)" }}>
                 <svg className="w-2.5 h-2.5" viewBox="0 0 12 12" fill="none">

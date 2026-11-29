@@ -15,7 +15,7 @@ export default function Preloader() {
       {/* Logo */}
       <div className="mb-12">
         <Image
-          src="/logos/bridgewaytrades-wordmark-light.png"
+          src="/logos/bridgewaystrade-wordmark-light.png"
           alt="BridgewayTrades"
           width={2161}
           height={487}
@@ -23,7 +23,7 @@ export default function Preloader() {
           className="h-14 sm:h-16 md:h-20 w-auto dark:hidden"
         />
         <Image
-          src="/logos/bridgewaytrades-wordmark-dark.png"
+          src="/logos/bridgewaystrade-wordmark-dark.png"
           alt="BridgewayTrades"
           width={2161}
           height={487}
