@@ -6,8 +6,9 @@ import {
   useTransform,
   useInView,
   animate,
+  AnimatePresence,
 } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode, MouseEvent } from "react";
 
 const vp = { once: true, amount: 0.15 };
@@ -259,43 +260,78 @@ export function FadeInNow({ children, className = "", delay = 0, duration = 0.6,
 }
 
 /** A pill badge that cycles through `items` on a timer with a blur+scale swap transition. */
-export function CyclingBadge({ items, label, intervalMs = 2500 }: { items: string[]; label: string; intervalMs?: number }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [animating, setAnimating] = useState(false);
+/**
+ * Cycles through `items` in groups of varying size (3, 2, 1, …). Within a
+ * group each name enters one after the other, separated by a centred dot;
+ * the group holds, leaves, and the next group starts.
+ */
+const GROUP_PATTERN = [3, 2, 1, 2, 3, 1];
+const STAGGER_S = 0.45; // gap between names entering
+const ENTER_S = 0.45; // how long one name takes to enter
+const HOLD_MS = 1800; // time the full group stays visible
+const EXIT_S = 0.35;
+
+const nameVariants = {
+  hidden: { opacity: 0, y: 8, filter: "blur(4px)" },
+  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: ENTER_S, ease: "easeOut" as const } },
+  exit: { opacity: 0, y: -6, filter: "blur(4px)", transition: { duration: EXIT_S, ease: "easeIn" as const } },
+};
+
+export function CyclingBadge({ items, label }: { items: string[]; label: string }) {
+  const groups = useMemo(() => {
+    const out: string[][] = [];
+    let i = 0;
+    let p = 0;
+    // Walk the list until every item has appeared and we're back at the start.
+    do {
+      const size = Math.min(GROUP_PATTERN[p % GROUP_PATTERN.length], items.length);
+      out.push(Array.from({ length: size }, (_, k) => items[(i + k) % items.length]));
+      i = (i + size) % items.length;
+      p++;
+    } while ((i !== 0 || p % GROUP_PATTERN.length !== 0) && out.length < 60);
+    return out;
+  }, [items]);
+
+  const [g, setG] = useState(0);
+  const group = groups[g % groups.length] ?? [];
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setAnimating(true);
-      setTimeout(() => {
-        setActiveIndex((prev) => (prev + 1) % items.length);
-        setAnimating(false);
-      }, 400);
-    }, intervalMs);
-    return () => clearInterval(interval);
-  }, [items.length, intervalMs]);
+    const enterMs = ((group.length - 1) * STAGGER_S + ENTER_S) * 1000;
+    const t = setTimeout(() => setG((v) => (v + 1) % groups.length), enterMs + HOLD_MS);
+    return () => clearTimeout(t);
+  }, [g, group.length, groups.length]);
 
   return (
-    <motion.div
-      layout
-      transition={{ layout: { duration: 0.4, ease: "easeInOut" } }}
-      className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2 text-xs font-medium"
-    >
-      <span className="flex h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400 animate-pulse" />
-      <span className="text-gray-400 whitespace-nowrap">{label}</span>
-      <motion.span layout transition={{ layout: { duration: 0.4, ease: "easeInOut" } }} className="inline-block overflow-hidden">
-        <span
-          className="font-semibold text-white whitespace-nowrap inline-block"
-          style={{
-            opacity: animating ? 0 : 1,
-            filter: animating ? "blur(4px)" : "blur(0px)",
-            transform: animating ? "translateY(8px) scale(0.92)" : "translateY(0) scale(1)",
-            transition: "opacity 0.4s, transform 0.4s, filter 0.4s",
-          }}
-        >
-          {items[activeIndex]}
-        </span>
-      </motion.span>
-    </motion.div>
+    <div className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl sm:flex-nowrap sm:rounded-full bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2 text-xs font-medium">
+      <span className="inline-flex items-center gap-2">
+        <span className="flex h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400 animate-pulse" />
+        <span className="text-gray-400 whitespace-nowrap">{label}</span>
+      </span>
+      {/* On phones the names get their own line so a group of three fits */}
+      <span className="flex min-h-[1rem] min-w-0 basis-full sm:inline-flex sm:basis-auto">
+        <AnimatePresence mode="wait">
+          <motion.span
+            key={g}
+            className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5"
+            initial="hidden"
+            animate="show"
+            exit="exit"
+            variants={{
+              hidden: {},
+              show: { transition: { staggerChildren: STAGGER_S } },
+              exit: { transition: { staggerChildren: 0.06, staggerDirection: -1 } },
+            }}
+          >
+            {group.map((name, k) => (
+              <motion.span key={name + k} variants={nameVariants} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                {k > 0 && <span aria-hidden className="text-blue-300">&middot;</span>}
+                <span className="font-semibold text-white">{name}</span>
+              </motion.span>
+            ))}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+    </div>
   );
 }
 

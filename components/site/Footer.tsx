@@ -1,111 +1,125 @@
-"use client";
-
-import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import GetAppSection from "./GetAppSection";
 
-interface FooterLink {
-  label: string;
-  href: string;
-}
+type FooterLink = { label: string; href: string };
+
+const FOOTER_COLS: { head: string; links: FooterLink[] }[] = [
+  {
+    head: "Trades",
+    links: [
+      { label: "Swing Trading", href: "/swing-trading" },
+      { label: "Futures", href: "/futures" },
+      { label: "Buy Options", href: "/option-trading" },
+      { label: "Oil & Gas", href: "/oil-and-gas" },
+    ],
+  },
+  {
+    head: "Tools",
+    links: [
+      { label: "Option Copy Trading", href: "/option-copy-trading" },
+      { label: "Stock and Advance Trading", href: "/advance-trading" },
+      { label: "Buy Live Trading", href: "/trading-live" },
+      { label: "Copy Trading", href: "/lead-traders" },
+      { label: "AutoGuard™", href: "/autoguard" },
+    ],
+  },
+  {
+    head: "Company",
+    links: [
+      { label: "About us", href: "/about" },
+      { label: "Insurance", href: "/insurance" },
+      { label: "Demo Account", href: "/register" },
+      { label: "Leader", href: "/leader" },
+      { label: "Affiliate", href: "/affiliate" },
+      { label: "Broker", href: "/broker" },
+    ],
+  },
+  {
+    head: "Support",
+    links: [
+      { label: "Contact Us", href: "/contact" },
+      { label: "System Status", href: "/system-status" },
+      { label: "Latest market news", href: "/trade-news" },
+      { label: "Refer a Friend", href: "/refer-a-friend" },
+      { label: "FAQ", href: "/faq" },
+      { label: "User Guide", href: "/user-guide" },
+      { label: "Leader Guide", href: "/leader-guide" },
+      { label: "Affiliate Guide", href: "/affiliate-guide" },
+    ],
+  },
+  {
+    head: "Legals",
+    links: [
+      { label: "Terms & Conditions", href: "/terms-of-service" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "AML Policy", href: "/aml-policy" },
+      { label: "Regulations", href: "/regulations" },
+      { label: "Cookies Policy", href: "/cookies-policy" },
+      { label: "Risk Disclaimer", href: "/risk-disclaimer" },
+      { label: "Conflict of Interest Policy", href: "/conflict-of-interest" },
+      { label: "Declaration of Consent", href: "/declaration-of-consent" },
+      { label: "End-User License Agreement", href: "/end-user-license-agreement" },
+    ],
+  },
+];
 
 const Footer = () => {
   return (
-    <footer className="border-t border-white/10 bg-[#0a1733] py-8 lg:py-10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Top Section with Logo and Links */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Logo and App Downloads */}
-          <div className="lg:col-span-3">
-            <div className="mb-4">
+    <footer className="border-t border-white/10 bg-[#0a1733] text-xs text-[#93aedd]">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-10 lg:flex-row">
+          {/* Brand */}
+          <div className="shrink-0 lg:w-60">
+            <Link href="/" className="inline-block">
               <Image
                 src="/logos/bridgewaystrade-wordmark-dark.png"
                 alt="BridgewayTrades"
                 width={2161}
                 height={487}
-                className="h-9 w-auto"
+                className="h-12 w-auto"
               />
+            </Link>
+            <p className="mt-4 text-sm">Copy trade with BridgewayTrades</p>
+            <a
+              href="mailto:support@bridgewaystrade.com"
+              className="mt-3 inline-block wrap-anywhere text-sm text-white/80 no-underline transition-colors hover:text-white"
+            >
+              support@bridgewaystrade.com
+            </a>
+            <div className="mt-5">
+              <GetAppSection />
             </div>
-            <p className="mb-4 text-sm text-[#93aedd]">
-              Copy trade with BridgewayTrades
-            </p>
-        <GetAppSection />
           </div>
 
-          {/* Footer Links */}
-          <div className="lg:col-span-9">
-            <div className="space-y-6">
-              <FooterSection
-                title="TRADES"
-                links={[
-                  { label: "Swing Trading", href: "/swing-trading" },
-                  { label: "Futures", href: "/futures" },
-                  { label: "Buy Options", href: "/option-trading" },
-                  { label: "Oil & Gas", href: "/oil-and-gas" },
-                ]}
-              />
-              <FooterSection
-                title="TOOLS"
-                links={[
-                  { label: "Option Copy Trading", href: "/option-copy-trading" },
-                  { label: "Stock and Advance Trading", href: "/advance-trading" },
-                  { label: "Buy Live Trading", href: "/trading-live" },
-                  { label: "Copy Trading", href: "/lead-traders" },
-                  { label: "AutoGuard™", href: "/autoguard" },
-                ]}
-              />
-              <FooterSection
-                title="COMPANY"
-                links={[
-                  { label: "About us", href: "/about" },
-                  { label: "Insurance", href: "/insurance" },
-                  { label: "Demo Account", href: "/register" },
-                  { label: "Leader", href: "/leader" },
-                  { label: "Affiliate", href: "/affiliate" },
-                  { label: "Broker", href: "/broker" },
-                ]}
-              />
-              <FooterSection
-                title="SUPPORT"
-                links={[
-                  { label: "Contact Us", href: "/contact" },
-                  { label: "System Status", href: "/system-status" },
-                  { label: "Latest market news", href: "/trade-news" },
-                  { label: "Refer a Friend", href: "/refer-a-friend" },
-                  { label: "FAQ", href: "/faq" },
-                  { label: "User Guide", href: "/user-guide" },
-                  { label: "Leader Guide", href: "/leader-guide" },
-                  { label: "Affiliate Guide", href: "/affiliate-guide" },
-                ]}
-              />
-              <FooterSection
-                title="LEGALS"
-                links={[
-                  { label: "Terms & Conditions", href: "/terms-of-service" },
-                  { label: "Privacy Policy", href: "/privacy-policy" },
-                  { label: "AML Policy", href: "/aml-policy" },
-                  { label: "Regulations", href: "/regulations" },
-                  { label: "Cookies Policy", href: "/cookies-policy" },
-                  { label: "Risk Disclaimer", href: "/risk-disclaimer" },
-                  { label: "Conflict of Interest Policy", href: "/conflict-of-interest" },
-                  { label: "Declaration of Consent", href: "/declaration-of-consent" },
-                  { label: "End-User License Agreement", href: "/end-user-license-agreement" },
-                ]}
-              />
-              <FooterSection
-                title="CONTACT"
-                links={[
-                  { label: "support@bridgewaystrade.com", href: "mailto:support@bridgewaystrade.com" },
-                ]}
-              />
-            </div>
-          </div>
+          {/* Link grid */}
+          <nav
+            aria-label="Footer"
+            className="grid max-w-4xl flex-1 grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5"
+          >
+            {FOOTER_COLS.map((col) => (
+              <div key={col.head} className="min-w-0">
+                <h3 className="mb-3 text-base font-semibold text-white">{col.head}</h3>
+                <ul className="m-0 list-none space-y-3 p-0">
+                  {col.links.map((l) => (
+                    <li key={l.href}>
+                      <Link
+                        href={l.href}
+                        className="text-xs text-[#93aedd] no-underline transition-colors hover:text-white"
+                      >
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
 
-        {/* Disclaimer */}
-        <div className="mt-8 border-t border-white/10 pt-8">
-          <div className="space-y-4 text-xs leading-relaxed text-[#93aedd]">
+        {/* Disclaimer — bordered box */}
+        <div className="mt-10 rounded-xl border border-[#22345e] p-5">
+          <div className="space-y-4 leading-relaxed">
             <p>
               Disclaimer: BRIDGEWAYTRADES ( CRD # 147179/SEC#:801-69167 ), a
               Financial Services Company authorised and regulated by the
@@ -154,7 +168,7 @@ const Footer = () => {
               and does not contain advice or recommendations by or on behalf of
               BRIDGEWAYTRADES - Your Social Investment Network.
             </p>
-            <p className="pt-4">
+            <p className="border-t border-[#22345e] pt-4">
               Copyright &copy; 2006-2026 BRIDGEWAYTRADES - Your Social Investment Network,
               All rights reserved.
             </p>
@@ -162,68 +176,6 @@ const Footer = () => {
         </div>
       </div>
     </footer>
-  );
-};
-
-// Footer Section Component
-interface FooterSectionProps {
-  title: string;
-  links: FooterLink[];
-}
-
-const FooterSection = ({ title, links }: FooterSectionProps) => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <div className="border-b border-white/10 pb-4 last:border-b-0">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center justify-between py-2 text-left"
-      >
-        <span className="text-xs font-bold uppercase tracking-wider text-white">
-          {title}
-        </span>
-        <span
-          className={`flex h-6 w-6 items-center justify-center rounded border border-white/30 text-white transition-transform duration-300 ${
-            isOpen ? "rotate-180" : ""
-          }`}
-        >
-          <svg
-            className="h-4 w-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M19 9l-7 7-7-7"
-            />
-          </svg>
-        </span>
-      </button>
-
-      {/* Links */}
-      <div
-        className={`overflow-hidden transition-all duration-300 ${
-          isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-        }`}
-      >
-        <ul className="mt-2 space-y-2">
-          {links.map((link, index) => (
-            <li key={index}>
-              <Link
-                href={link.href}
-                className="text-sm text-[#93aedd] transition-colors hover:text-[#5b8dff]"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
   );
 };
 

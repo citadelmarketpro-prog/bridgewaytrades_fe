@@ -11,9 +11,7 @@ import FeaturesSection from "@/components/newlanding/FeaturesSection";
 import StockDerivativesSection from "@/components/newlanding/StockDerivativesSection";
 import MirrorTradingSection from "@/components/newlanding/MirrorTradingSection";
 import ForexSection from "@/components/newlanding/ForexSection";
-import WhyCopyTradingSection from "@/components/newlanding/WhyCopyTradingSection";
 import StocksSection from "@/components/newlanding/StocksSection";
-import FindYourselfSection from "@/components/newlanding/FindYourselfSection";
 import PayLessSection from "@/components/newlanding/PayLessSection";
 import TradingFingertipsSection from "@/components/newlanding/TradingFingertipsSection";
 import BecomeProSection from "@/components/newlanding/BecomeProSection";
@@ -133,9 +131,7 @@ export default function Home() {
         <StockDerivativesSection />
         <MirrorTradingSection />
         <ForexSection />
-        <WhyCopyTradingSection />
         <StocksSection />
-        <FindYourselfSection />
         <PayLessSection />
         <TradingFingertipsSection />
         <BecomeProSection />

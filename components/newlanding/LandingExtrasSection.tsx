@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FadeUp, ZoomIn, Magnetic, TiltCard, HoverWiggle, PulseGlow } from "./motion";
+import FundsTrustSection from "./FundsTrustSection";
 
 const awards = [
   "/sample-landing/best-partners-program-global-2024-min.svg",
@@ -57,6 +58,9 @@ export default function LandingExtrasSection() {
           </div>
         </div>
       </section>
+
+      {/* Your funds are held in top-tier institutions */}
+      <FundsTrustSection />
 
       {/* Trade Everywhere banner */}
       <section>
