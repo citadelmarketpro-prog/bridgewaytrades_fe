@@ -135,10 +135,10 @@ export default function ShareModal({ isOpen, onClose, year, month, dailyPnl, sum
               {/* plain <img> (same-origin) so html-to-image can inline it in the PNG */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/logos/bridgewaystrade-wordmark-dark.png"
+                src="/logos/bridgeways-trades-logo-horizontal-dark.svg"
                 alt="BridgewayTrades"
-                width={2161}
-                height={487}
+                width={401}
+                height={118}
                 className="h-6 w-auto"
               />
               <span className={`text-[10px] ${CARD_LABEL_COLOR}`}>

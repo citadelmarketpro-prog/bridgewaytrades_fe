@@ -71,7 +71,7 @@ export const metadata: Metadata = {
       "Mirror real-time stock and options trades from top-performing traders. Precision, flexibility, and transparency — straight to your fingertips.",
     images: [
       {
-        url: "https://bridgewaystrade.com/og-image.png",
+        url: "https://bridgewaystrade.com/og-image.png?v=3",
         width: 1200,
         height: 630,
         alt: "BridgewayTrades — Copy Trading Platform",
@@ -86,15 +86,15 @@ export const metadata: Metadata = {
     title: "BridgewayTrades — Copy Futures, Options & Contracts with Precision",
     description:
       "Mirror real-time stock and options trades from top-performing traders. Precision, flexibility, and transparency — straight to your fingertips.",
-    images: ["https://bridgewaystrade.com/og-image.png"],
+    images: ["https://bridgewaystrade.com/og-image.png?v=3"],
   },
   icons: {
     icon: [
-      { url: "/favicon-16x16.png?v=2", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png?v=2", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png?v=3", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png?v=3", sizes: "32x32", type: "image/png" },
     ],
-    shortcut: "/favicon.ico?v=2",
-    apple: "/apple-touch-icon.png?v=2",
+    shortcut: "/favicon.ico?v=3",
+    apple: "/apple-touch-icon.png?v=3",
   },
   manifest: "/site.webmanifest",
 };

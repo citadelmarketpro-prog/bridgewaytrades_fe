@@ -69,12 +69,12 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 lg:h-20">
         <Link href="/" className="shrink-0" onClick={() => setMobileOpen(false)}>
           <Image
-            src="/logos/bridgewaystrade-wordmark-dark.png"
+            src="/logos/bridgeways-trades-logo-horizontal-dark.svg"
             alt="BridgewayTrades"
-            width={2161}
-            height={487}
+            width={401}
+            height={118}
             priority
-            className="h-9 lg:h-10 w-auto"
+            className="h-11 lg:h-13 w-auto"
           />
         </Link>
 

@@ -15,18 +15,18 @@ export default function Preloader() {
       {/* Logo */}
       <div className="mb-12">
         <Image
-          src="/logos/bridgewaystrade-wordmark-light.png"
+          src="/logos/bridgeways-trades-logo-horizontal-light.svg"
           alt="BridgewayTrades"
-          width={2161}
-          height={487}
+          width={401}
+          height={118}
           priority
           className="h-14 sm:h-16 md:h-20 w-auto dark:hidden"
         />
         <Image
-          src="/logos/bridgewaystrade-wordmark-dark.png"
+          src="/logos/bridgeways-trades-logo-horizontal-dark.svg"
           alt="BridgewayTrades"
-          width={2161}
-          height={487}
+          width={401}
+          height={118}
           priority
           className="hidden h-14 sm:h-16 md:h-20 w-auto dark:block"
         />

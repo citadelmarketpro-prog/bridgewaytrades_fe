@@ -73,10 +73,10 @@ const Footer = () => {
           <div className="shrink-0 lg:w-60">
             <Link href="/" className="inline-block">
               <Image
-                src="/logos/bridgewaystrade-wordmark-dark.png"
+                src="/logos/bridgeways-trades-logo-horizontal-dark.svg"
                 alt="BridgewayTrades"
-                width={2161}
-                height={487}
+                width={401}
+                height={118}
                 className="h-12 w-auto"
               />
             </Link>

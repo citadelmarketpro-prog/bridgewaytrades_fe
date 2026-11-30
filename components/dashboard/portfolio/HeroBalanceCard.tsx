@@ -76,10 +76,10 @@ export default function HeroBalanceCard({ totalBalance, totalProfits, balance, i
       <div className="relative flex items-center justify-between">
         <div className="flex flex-col gap-1">
           <Image
-            src={isDark ? "/logos/bridgewaystrade-wordmark-dark.png" : "/logos/bridgewaystrade-wordmark-light.png"}
+            src={isDark ? "/logos/bridgeways-trades-logo-horizontal-dark.svg" : "/logos/bridgeways-trades-logo-horizontal-light.svg"}
             alt="BridgewayTrades"
-            width={2161}
-            height={487}
+            width={401}
+            height={118}
             className="h-4 w-auto"
           />
           {isVerified && (

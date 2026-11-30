@@ -121,8 +121,8 @@ export default function ForgotPasswordPage() {
           href="/"
           className="flex justify-center"
         >
-          <Image src="/logos/bridgewaystrade-wordmark-light.png" alt="BridgewayTrades" width={2161} height={487} className="h-9 w-auto dark:hidden" />
-          <Image src="/logos/bridgewaystrade-wordmark-dark.png" alt="BridgewayTrades" width={2161} height={487} className="hidden h-9 w-auto dark:block" />
+          <Image src="/logos/bridgeways-trades-logo-horizontal-light.svg" alt="BridgewayTrades" width={401} height={118} className="h-9 w-auto dark:hidden" />
+          <Image src="/logos/bridgeways-trades-logo-horizontal-dark.svg" alt="BridgewayTrades" width={401} height={118} className="hidden h-9 w-auto dark:block" />
         </Link>
 
         <div className="space-y-2">

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     description:
       "Mirror real-time trades from top experts. AutoGuard™ risk management, AI signals, zero commission.",
     url: "https://bridgewaystrade.com",
-    images: [{ url: "https://bridgewaystrade.com/opengraph-image.png", width: 1200, height: 630, alt: "BridgewayTrades Copy Trading Platform" }],
+    images: [{ url: "https://bridgewaystrade.com/og-image.png?v=3", width: 1200, height: 630, alt: "BridgewayTrades Copy Trading Platform" }],
   },
 };
 
